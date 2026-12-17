@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prueba WebAR</title>
+  <!-- Librerías A-Frame y MindAR -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <style>
+    body { margin: 0; overflow: hidden; }
+  </style>
+</head>
+<body>
+  <!-- Escena de Realidad Aumentada vinculada a tu archivo targets.mind -->
+  <a-scene 
+    mindar-image="imageTargetSrc: ./targets.mind;" 
+    color-space="sRGB" 
+    renderer="colorManagement: true, physicallyCorrectLights" 
+    vr-mode-ui="enabled: false" 
+    device-orientation-permission-ui="enabled: false">
+    
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <!-- Ancla sobre la imagen detectada (targetIndex: 0 es tu primera imagen) -->
+    <a-entity mindar-image-target="targetIndex: 0">
+      
+      <!-- Objeto 3D de prueba: un cubo rotando sobre la imagen -->
+      <a-box 
+        position="0 0 0.25" 
+        scale="0.5 0.5 0.5" 
+        color="#FF5722"
+        animation="property: rotation; to: 0 360 0; loop: true; dur: 4000; easing: linear">
+      </a-box>
+
+    </a-entity>
+  </a-scene>
+</body>
+</html>
